@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Chỉnh sửa món ăn</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="page-title">
+        <h1>Chỉnh sửa món ăn</h1>
+    </section>
+
+    <form class="dish-form" th:action="@{|/bai3/edit/${dish.id}|}" th:object="${dish}" method="post">
+        <input type="hidden" th:field="*{id}">
+
+        <label for="name">Tên món</label>
+        <input id="name" type="text" th:field="*{name}" required>
+
+        <label for="price">Giá</label>
+        <input id="price" type="number" min="0" step="1000" th:field="*{price}" required>
+
+        <label class="checkbox-line" for="available">
+            <input id="available" type="checkbox" th:field="*{available}">
+            Còn hàng
+        </label>
+
+        <div class="form-actions">
+            <a class="secondary-link" th:href="@{/bai3/dishes}">Quay lại</a>
+            <button type="submit">Lưu thay đổi</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

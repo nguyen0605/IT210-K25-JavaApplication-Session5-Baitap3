@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title layout:title-pattern="$CONTENT_TITLE - Nhà hàng Rikkei">Nhà hàng Rikkei</title>
+    <style>
+        body {
+            margin: 0;
+            color: #222;
+            font-family: Arial, sans-serif;
+            background: #f6f7f9;
+        }
+
+        .site-header,
+        .site-footer {
+            background: #19324d;
+            color: #fff;
+            padding: 18px 32px;
+        }
+
+        .logo {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 980px;
+            min-height: 68vh;
+            margin: 0 auto;
+            padding: 28px 20px;
+        }
+
+        .page-title h1 {
+            margin: 0 0 18px;
+            font-size: 28px;
+        }
+
+        .dish-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+        }
+
+        .dish-table th,
+        .dish-table td {
+            padding: 12px;
+            border: 1px solid #d7dce2;
+            text-align: left;
+        }
+
+        .dish-table th {
+            background: #eef2f6;
+        }
+
+        .status {
+            font-weight: 700;
+        }
+
+        .available {
+            color: #137333;
+        }
+
+        .unavailable,
+        .error {
+            color: #c5221f;
+        }
+
+        .empty-message,
+        .message {
+            padding: 14px 16px;
+            background: #fff;
+            border-left: 4px solid #d4a017;
+        }
+
+        .dish-form {
+            display: grid;
+            gap: 10px;
+            max-width: 520px;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #d7dce2;
+        }
+
+        .dish-form input[type="text"],
+        .dish-form input[type="number"] {
+            min-height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #b8c0ca;
+        }
+
+        .checkbox-line {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        button,
+        .action-link,
+        .secondary-link {
+            display: inline-block;
+            padding: 9px 12px;
+            border: 0;
+            background: #0f766e;
+            color: #fff;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .secondary-link {
+            background: #52616f;
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+    <p class="logo">Nhà hàng Rikkei</p>
+</header>
+
+<div class="container" layout:fragment="content"></div>
+
+<footer class="site-footer">
+    <p>Liên hệ: 0123 456 789 - contact@rikkei-restaurant.vn</p>
+</footer>
+</body>
+</html>

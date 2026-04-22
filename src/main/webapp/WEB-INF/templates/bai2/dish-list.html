@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}">
+<head>
+    <title>Danh sách món ăn</title>
+</head>
+<body>
+<main layout:fragment="content">
+    <section class="page-title">
+        <h1>Danh sách món ăn</h1>
+    </section>
+
+    <p class="message error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <p class="empty-message" th:if="${dishes == null or #lists.isEmpty(dishes)}">
+        Hiện tại nhà hàng đang cập nhật thực đơn, vui lòng quay lại sau
+    </p>
+
+    <table class="dish-table" th:unless="${dishes == null or #lists.isEmpty(dishes)}">
+        <thead>
+        <tr>
+            <th>Mã món</th>
+            <th>Tên món</th>
+            <th>Giá</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="dish : ${dishes}">
+            <td th:text="${dish.id}"></td>
+            <td th:text="${dish.name}"></td>
+            <td th:text="${#numbers.formatDecimal(dish.price, 0, 'COMMA', 0, 'POINT')} + ' VND'"></td>
+            <td>
+                <span class="status available" th:if="${dish.available}">Còn hàng</span>
+                <span class="status unavailable" th:unless="${dish.available}">Hết hàng</span>
+            </td>
+            <td>
+                <a class="action-link" th:href="@{|/bai3/edit/${dish.id}|}">Chỉnh sửa</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+</body>
+</html>
